@@ -3,6 +3,37 @@ const menu=get("menu"),links=get("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",menu.getAttribute("aria-expanded")!=="true");
 document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.setAttribute("aria-expanded","false")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){menu.setAttribute("aria-expanded","false");menu.focus()}});
+const factors=[...document.querySelectorAll(".factor")];
+const expand=get("expand");
+function reflectFactors(){
+ const open=factors.every(e=>e.open);
+ expand.textContent=open?"طيّ كل الأمثلة":"عرض كل الأمثلة";
+ expand.setAttribute("aria-expanded",String(open));
+}
+expand.onclick=()=>{
+ const next=!factors.every(e=>e.open);
+ factors.forEach(e=>e.open=next);
+ reflectFactors();
+};
+factors.forEach(e=>e.addEventListener("toggle",reflectFactors));
+const decisions=[
+ [get("recommend").textContent,get("reason").textContent],
+ ["راجع بديل اللبن","الكتالوج بيقول إن اللبن غير متاح. نراجع عبوة بديلة بنفس الحجم وسعرها، أو نجهّز مسودة من غير لبن. أي تعديل محتاج موافقة قبل النشر."],
+ ["اقترح تأجيل النشر","الطلبات المتأخرة بتزيد والمندوبين مش متاحين دلوقتي. نراجع مع الفرع أقرب وقت يقدر يجهّز فيه الطلبات من غير تأخير، وبعدها نعدّل الجدول بموافقتك."],
+ ["ارجع لصاحب قرار السعر","لو الجبنة زادت ١٠ جنيه، مجموع الأصناف يبقى ١٦٠. سعر الباقة ما يتغيّرش لوحده. نرجع للإدارة عشان تقرر تثبيت السعر أو تعديله، ونراجع الصورة والنص قبل النشر."]
+];
+const choices=document.querySelectorAll("#try button");
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach(t=>t.setAttribute("aria-pressed",t===b));
+ get("recommend").textContent=decisions[i][0];
+ get("reason").textContent=decisions[i][1];
+});
+const milk=get("milk");
+milk.onchange=()=>{
+ get("milkAmount").textContent=milk.checked?"٥٠ جنيه":"مستبعد";
+ get("total").textContent=milk.checked?"١٨٥ جنيه":"١٣٥ جنيه";
+};
+milk.onchange();
 const approve=get("approve");
 approve.onclick=()=>{
  const on=approve.getAttribute("aria-pressed")!=="true";

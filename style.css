@@ -155,7 +155,7 @@ nav a{min-width:44px;text-align:center}
 .paper .receipt{padding-top:12px;margin-top:12px}
 .receipt span{text-align:right}
 .paper .total{font-size:20px;border-top:2px solid var(--ink);padding-top:20px;margin-top:20px}
-.post{background:white;border-radius:12px;box-shadow:var(--shadow);padding:clamp(20px,3vw,40px)}
+.post{background:white;color:var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:clamp(20px,3vw,40px)}
 .art{display:flex;align-items:center;justify-content:space-between;margin-block:20px;background:var(--deep);color:white;border-radius:8px;padding:4% 6%;gap:8px}
 .art img{width:44%;height:auto;transform:rotate(-5deg)}
 .art b,.verdict strong{display:block;font-size:24px;line-height:1.4;font-weight:900}
@@ -185,3 +185,56 @@ section:not(.hero){padding-block:48px}
 h2{font-size:clamp(28px,7vw,32px);margin:12px 0 16px}
 .split p+p{margin-top:12px}
 }
+.copy .introAnswer{font-size:16px;max-width:32em;margin-top:12px}
+.introAnswer a{text-decoration:underline;font-weight:700;color:var(--green)}
+.factorLayout{display:grid;grid-template-columns:2fr 3fr;gap:var(--gap);align-items:start}
+.factorLead{position:sticky;top:120px}
+.factorLead em{color:var(--green);font-style:normal}
+.factorLead p+p{margin-top:16px}
+.factorLead p{font-size:16px}
+.factorList{min-width:0}
+#expand{min-height:44px;color:var(--green);font-weight:700;display:block;margin:0 auto 12px 0}
+#expand:hover{text-decoration:underline}
+.factor summary{justify-content:flex-start;align-items:flex-start}
+.factor summary:after{margin-inline-start:auto}
+.rank{color:var(--green);background:var(--mint);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex:none;font-size:16px}
+.factor small{display:block;font-weight:500;font-size:16px;line-height:1.75;color:var(--muted)}
+.factor p{margin-inline-start:60px;background:var(--mint);padding:16px 20px;border-radius:12px}
+.factor[open] .rank{color:white;background:var(--green)}
+.proof{margin-top:16px;border-block-start:1px solid var(--line);border-bottom:0}
+.proof+.proof{margin:0}
+.proof summary{padding:12px 0;font-size:16px}
+.proof p{font-size:16px}
+.dark .proof{border-color:var(--edge)}
+.dark .proof summary:hover,.dark .proof[open] summary{color:var(--lime)}
+.ticketNote{font-size:16px;margin-top:16px}
+#try button[aria-pressed=true]{color:white;background:var(--green)}
+#try button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.decision .next{margin-top:16px}
+.decision p{min-height:9em}
+.cart .receipt{display:flex;align-items:center;text-align:right}
+.cart p{margin-top:16px}
+.cart label{cursor:pointer;min-height:48px}
+.cart input:focus-visible{outline-color:var(--green)}
+.cart input{width:24px;height:24px;vertical-align:middle;margin:0}
+.cart label span{display:flex;align-items:center;gap:8px;min-height:44px}
+.cart b{font-size:16px}
+.takeaway{margin-bottom:var(--space);border-bottom:1px solid var(--line);padding-bottom:var(--space)}
+.takeaway p+p{margin-top:16px}
+.takeaway strong{color:var(--ink)}
+@media(max-width:1100px){nav{gap:12px}nav a{min-width:0;font-size:14px}.factorLayout{gap:32px}.factorLead h2{font-size:32px}}
+@media(min-width:761px) and (max-width:960px){.techlink span:first-of-type{display:none}.techlink .short{display:inline}.techlink svg{display:none}.factorLayout{grid-template-columns:1fr 1.6fr}.factor summary{font-size:16px}}
+@media(max-width:760px),(max-height:640px){.factorLead{position:static}}
+@media(max-width:760px){.factorLayout{display:block}.factorLead h2 br{display:none}.factorLead em{margin-inline-end:8px}.factor p{margin-inline-start:0}.factor summary{gap:8px;padding:16px 0}.rank{width:32px;height:32px}.factor small{font-size:14px}.decision p{min-height:0}.factorList{margin-top:16px}.cart .receipt{gap:4px}.cart b{font-size:14px}.copy .introAnswer{margin-inline:auto}.takeaway p{font-size:16px}}
+.engines{list-style-type:arabic-indic;padding-inline-start:32px;max-width:48em}
+.engines li{padding:8px 0;color:var(--muted)}
+.engines b{color:var(--ink)}
+.engines li::marker{font-weight:700;color:var(--green)}
+.factorLead h2 em{font-style:normal}
+.cart label span{cursor:pointer}
+#try button:focus-visible{outline-color:var(--green)}
+#try .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}
+#try button{justify-content:center}
+.decision p{min-height:6.8em}
+@media(min-width:761px) and (max-width:960px){.cart .receipt{display:flex}.decision p{min-height:9em}}
+@media(max-width:760px){.decision p{min-height:0}}
