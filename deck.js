@@ -3,17 +3,23 @@ const menu=get("menu"),links=get("links");
 menu.onclick=()=>menu.setAttribute("aria-expanded",menu.getAttribute("aria-expanded")!=="true");
 document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.setAttribute("aria-expanded","false")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){menu.setAttribute("aria-expanded","false");menu.focus()}});
-const stories=[
- ["rain","شوربة عدس ليوم برد","عدس أصفر، جزر، بصل وعيش محمّص.","الصبح قبل المطر","عشان المقادير توصل قبل ما الجو يسوء."],
- ["sun","مشروبات ليوم حر","ليمون، نعناع، مياه وثلج.","مساء اليوم اللي قبله","عشان يبقى فيه وقت لتبريد المشروبات."],
- ["school","فطار جاهز للمدرسة","عيش فينو، جبنة، خيار وتفاح.","المساء قبل يوم الدراسة","عشان الأسرة تجهز الفطار من بالليل."]];
-const picks=document.querySelectorAll(".picks button");
-picks.forEach((b,i)=>b.onclick=()=>{
- picks.forEach(t=>t.setAttribute("aria-pressed",t===b));
- get("weather").firstElementChild.setAttribute("href","#"+stories[i][0]);
- ["idea","goods","when","why"].forEach((id,j)=>get(id).textContent=stories[i][j+1]);
- let paper=document.querySelector(".paper");paper.classList.remove("change");void paper.offsetWidth;paper.classList.add("change");
-});
+const approve=get("approve");
+approve.onclick=()=>{
+ const on=approve.getAttribute("aria-pressed")!=="true";
+ approve.setAttribute("aria-pressed",String(on));
+ approve.textContent=on?"رجّع المسودة":"جرّب اعتماد البوست";
+ get("status").textContent=on?"اتجدول للخميس ٧ مساءً · محاكاة":"الخميس · ٧ مساءً";
+};
+const sales=get("sales"),format=new Intl.NumberFormat("ar-EG");
+sales.oninput=()=>{
+ const total=Number(sales.value),delta=total-11200;
+ get("sold").textContent=format.format(total);
+ sales.setAttribute("aria-valuetext",format.format(total)+" جنيه");
+ get("soldBar").style.setProperty("--height",total/156.25+"%");
+ get("diff").textContent=delta===0?"المبيعات زي المتوقع":format.format(Math.abs(delta))+" جنيه "+(delta>0?"فوق المتوقع":"أقل من المتوقع");
+ get("advice").textContent=delta>0?"جرّب تكرار الباقة جمعة تانية عشان تتأكد إن الزيادة بتتكرر.":delta<0?"راجع توافر الأصناف والأسعار قبل ما تكرر الباقة.":"جرّب توقيت نشر مختلف وقارن النتيجة في جمعة مشابهة.";
+};
+sales.oninput();
 const levels=[
  ["تحليل واقتراح","أحلل المبيعات وأقترح توقيت وفكرة مناسبة. إنت تختار وتجهّز الحملة وتنشرها."],
  [get("mode").textContent,get("ability").textContent],

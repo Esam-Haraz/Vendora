@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فيندورا | تسويق أذكى للسوبر ماركت</title>
-<meta name="description" content="استكشف تصور فيندورا لإدارة تسويق السوبر ماركت من تحليل المبيعات وتجهيز العروض إلى النشر وقياس النتائج.">
+<title>فيندورا | من فاتورة البيع لحملة فطار الجمعة</title>
+<meta name="description" content="تابع مثال فطار الجمعة من فواتير السوبر ماركت لعرض جاهز للنشر، وجرّب بنفسك إزاي تقيس الفرق في المبيعات.">
 <link rel="icon" href="vendora.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="deck.js"></script>
@@ -16,77 +16,85 @@
 <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
 <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4v8l9 9 9-9-9-9H4Z"/><circle cx="8" cy="8" r="1"/></symbol>
 <symbol id="growth" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-10m-7 0h7v7M3 21h18"/></symbol>
-<symbol id="rain" viewBox="0 0 64 64"><path d="M14 40a11 11 0 0 1 2-22 16 16 0 0 1 31 3 10 10 0 1 1 2 19Zm8 8-4 8m16-8-4 8m16-8-4 8"/></symbol>
-<symbol id="sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="15"/><path d="M32 2v7m0 46v7M2 32h7m46 0h7M11 11l5 5m32 32 5 5m0-42-5 5M16 48l-5 5"/></symbol>
-<symbol id="school" viewBox="0 0 64 64"><path d="M12 56V28a20 20 0 0 1 40 0v28zM26 8V3h12v5M20 55V37h24v18M27 21h10M20 43h24"/></symbol>
+
 </svg>
 <a class="skip" href="#intro">تخطّي التنقل</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top" dir="ltr"><img width="44" height="44" src="vendora.svg" alt="">Vendora</a>
 <button id="menu" aria-label="قائمة الأقسام" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="links" aria-label="أقسام العرض"><a href="#intro">الفكرة</a><a href="#journey">رحلة الحملة</a><a href="#control">التحكّم</a><a href="#results">النتائج</a></nav>
+<nav id="links" aria-label="أقسام العرض"><a href="#intro">المشكلة</a><a href="#journey">الحل</a><a href="#control">التنفيذ</a><a href="#results">العائد</a></nav>
 <a class="techlink" href="#tech"><svg><use href="#code"/></svg><span>التفاصيل التقنية</span><span class="short">التفاصيل</span></a>
 </div><div id="progress"></div></header>
 <main>
 <section id="intro" class="wrap split hero">
 <div class="copy">
-<div class="label"><svg><use href="#spark"/></svg> فيندورا للتسويق بالذكاء الاصطناعي</div>
-<h1>تسويق أذكى<br><span>للسوبر ماركت<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q145 -6 397 11Q204 6 3 17" fill="#ffca52"/></svg></span></h1>
-<p>من فواتير البيع لحدّ بوست العرض، فيندورا هيساعدك تختار المنتجات اللي تناسب عملاءك، وتجهّز حملة في وقتها، وتقيس تأثيرها على المبيعات.</p>
-<div class="actions"><a class="cta" href="#journey">اكتشف رحلة الحملة <svg><use href="#arrow"/></svg></a><span>تصوّر للمنتج قبل التنفيذ</span></div>
+<div class="label"><svg><use href="#spark"/></svg> فيندورا لتسويق السوبر ماركت</div>
+<h1>العرض اتشاف،<br><span>بس زوّد البيع؟<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q145 -6 397 11Q204 6 3 17" fill="#ffca52"/></svg></span></h1>
+<p>كل خميس بتختار أصناف وتجهّز بوست. تاني يوم المبيعات بتزيد، بس الجمعة أصلًا يوم زحمة. إزاي تعرف إذا كان العرض يستاهل يتكرر؟</p>
+<div class="actions"><a class="cta" href="#journey">شوف حل فيندورا <svg><use href="#arrow"/></svg></a><span>مثال توضيحي قبل التنفيذ</span></div>
 </div>
 <div class="scene">
 <div class="orbit"><i></i><i></i></div>
 <img id="basket" src="basket.png" width="1254" height="1254" alt="سلة تضم خبزًا وحليبًا وخضارًا وجبنًا، مثال لتجميع منتجات في باقة واحدة">
-<div class="float f1"><svg><use href="#growth"/></svg>تحليل المبيعات</div>
-<div class="float f2"><svg><use href="#tag"/></svg>باقة مقترحة</div>
+<div class="float f1"><svg><use href="#growth"/></svg>مبيعات الجمعة</div>
+<div class="float f2"><svg><use href="#tag"/></svg>باقة الفطار</div>
 <svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
 </div>
 </section>
-<section class="dark" id="journey"><div class="wrap split">
-<div><div class="label">٠١ &nbsp; / &nbsp; رحلة الحملة</div>
-<h2>إيه اللي محتاجه <br>العميل بكرة؟</h2>
-<p>بدل ما تبدأ بصورة منتج، ابدأ بموقف حقيقي. فيندورا يراجع توقيت الشراء وحركة البيع والتوافر، ويقترح باقة تحل مشكلة يومية حتى لو مفيش خصم.</p>
-<div class="picks" role="group" aria-label="اختار مثال للحملة">
-<button aria-pressed="true"><svg><use href="#rain"/></svg>يوم ممطر</button>
-<button aria-pressed="false"><svg><use href="#sun"/></svg>موجة حر</button>
-<button aria-pressed="false"><svg><use href="#school"/></svg>المدارس</button></div>
+<section class="dark" id="journey"><div class="wrap split flow">
+<div><div class="label">٠١ &nbsp; / &nbsp; الحل</div>
+<h2>نبدأ من فاتورة البيع</h2>
+<p>فيندورا بيدوّر على الأصناف اللي بتتباع سوا. في مثالنا، فواتير آخر ٤ أسابيع بتبيّن إن العيش والجبنة والطماطم واللبن بيتكرروا في نفس السلة صباح الجمعة.</p>
+<p>من هنا جت فكرة <strong>باقة فطار الجمعة</strong>. الزبون يلاقي مقادير الفطار في طلب واحد، وإنت تعرض أصناف بتكمّل بعض من غير ما تضطر تعمل خصم.</p>
 </div>
-<div class="paper motion" aria-live="polite">
-<div class="row"><strong>مسودة حملة توضيحية</strong><svg id="weather"><use href="#rain"/></svg></div>
-<h3 id="idea">شوربة عدس ليوم برد</h3>
-<p id="goods">عدس أصفر، جزر، بصل وعيش محمّص.</p>
-<div class="receipt"><b>وقت النشر المقترح</b><span id="when">الصبح قبل المطر</span></div>
-<div class="receipt"><b>ليه التوقيت ده؟</b><span id="why">عشان المقادير توصل قبل ما الجو يسوء.</span></div>
-<div class="stamp">في انتظار المراجعة</div>
+<div class="paper motion">
+<div class="row"><strong>باقة فطار الجمعة</strong><svg class="ticketIcon"><use href="#tag"/></svg></div>
+<small>مثال لأسعار البيع بالجنيه</small>
+<div class="receipt"><span>عيش فينو · ٦ أرغفة</span><b>٣٠</b></div>
+<div class="receipt"><span>جبنة بيضا · ٢٥٠ جم</span><b>٦٠</b></div>
+<div class="receipt"><span>طماطم · نصف كيلو</span><b>١٠</b></div>
+<div class="receipt"><span>لبن · لتر</span><b>٥٠</b></div>
+<div class="receipt total"><b>مجموع الأصناف</b><b>١٥٠ جنيه</b></div>
+</div><a class="next" href="#control">إزاي الباقة تبقى بوست؟ <svg><use href="#arrow"/></svg></a></div></section>
+<section id="control"><div class="wrap split flow">
+<div><div class="label">٠٢ &nbsp; / &nbsp; التنفيذ</div>
+<h2>الباقة جاهزة.<br>ننشرها إمتى؟</h2>
+<p>مساء الخميس، قبل ما الأسرة تشتري فطار بكرة. فيندورا يراجع الأسعار والتوافر من تطبيق المتجر، ويجهّز الصورة والنص وموعد النشر في مسودة واحدة.</p>
+<p>بدل ما تجمع الأسعار وتكتب وتصمّم كل مرة، إنت تراجع وتوافق مرة واحدة. لو السعر اتغيّر قبل النشر، المسودة ترجع لك. ولو كل حاجة سليمة، البوست ينزل في معاده حتى لو مش قدام الجهاز.</p>
 </div>
-</div></section>
-<section id="control"><div class="wrap split">
-<div><div class="label">٠٢ &nbsp; / &nbsp; التحكّم</div>
-<h2>تفوّض فيندورا <br>لحدّ فين؟</h2>
-<p>من الشات تقدر تطلب تعديل البوست وتراجع نفس المسودة في صفحة الحملات. حرّك المؤشر عشان تشوف إيه اللي فيندورا هيعمله، وإيه اللي محتاج موافقتك.</p>
-<p class="note">في كل المستويات، تحديد السعر والخصم يفضل بإيد صاحب الصلاحية.</p></div>
-<div class="panel motion">
+<div class="post motion">
+<div class="row postTop"><strong>معاينة منشور فيسبوك</strong><small>محاكاة</small></div>
+<div class="art"><div><b>فطار الجمعة</b><strong>١٥٠ جنيه</strong></div><img src="basket.png" width="1254" height="1254" alt="سلة فطار الجمعة"></div>
+<p>فطار بكرة في طلب واحد. عيش فينو وجبنة بيضا وطماطم ولبن. اطلب الباقة من تطبيق الماركت.</p>
+<div class="approve"><button class="cta" id="approve" aria-pressed="false">جرّب اعتماد البوست</button><span id="status" role="status">الخميس · ٧ مساءً</span></div>
+</div><a class="next" href="#results">شوف نتيجة الحملة <svg><use href="#arrow"/></svg></a></div></section>
+<section class="tint" id="results"><div class="wrap split">
+<div><div class="label">٠٣ &nbsp; / &nbsp; العائد</div>
+<h2>هل نكرّر الباقة؟</h2>
+<p>بعد ٢٤ ساعة، فيندورا يقارن مبيعات أصناف الفطار بأيام جمعة مشابهة، بعد خصم المرتجعات. في المثال ده، المتوقع ١١٬٢٠٠ جنيه حتى من غير حملة.</p>
+<p class="note">حرّك المؤشر وشوف إمتى تكرّر الباقة وإمتى تراجعها. الفرق في المبيعات تقديري وممكن يتأثر بعوامل تانية. حساب الربح محتاج بيانات التكلفة.</p>
+</div>
+<div class="chart motion">
+<div class="row"><strong>مبيعات أصناف الفطار</strong><small>مثال بالجنيه</small></div>
+<div class="bars"><div><i style="--height:64%"></i><b>١٠٬٠٠٠</b><span>يوم عادي</span></div><div><i style="--height:71.68%"></i><b>١١٬٢٠٠</b><span>الجمعة المتوقعة</span></div><div><i id="soldBar" style="--height:80%"></i><b id="sold">١٢٬٥٠٠</b><span>جمعة الحملة</span></div></div>
+<label for="sales">غيّر مبيعات جمعة الحملة</label>
+<input id="sales" type="range" min="9000" max="14000" step="100" value="12500">
+<div class="verdict" aria-live="polite"><strong id="diff">١٬٣٠٠ جنيه فوق المتوقع</strong><p id="advice">جرّب تكرار الباقة جمعة تانية عشان تتأكد إن الزيادة بتتكرر.</p></div>
+</div></div></section>
+<section class="wrap guide" id="tech">
+<div class="label">للي حابب يعرف أكتر</div>
+<h2>إزاي فيندورا بيشتغل؟</h2>
+<p>من اختيار الباقة لقياس نتيجتها، ٣١ محرك بيشتغلوا مع بعض جوه برنامج واحد. افتح الجزء اللي يهمك من التصميم المقترح.</p>
+<div id="topics">
+<details><summary>إيه اللي محتاج موافقتك؟</summary>
+<p>مثال فطار الجمعة على المستوى التاني. جرّب تحريك المؤشر عشان تعرف حدود كل مستوى. السعر والخصم دايمًا من اختصاص المسؤول المخوّل.</p>
+<div class="panel">
 <div class="row"><label for="level">مستوى الاستقلالية</label><b id="num">٢ من ٥</b></div>
 <input type="range" min="1" max="5" value="2" step="1" id="level">
 <div class="row ends"><span>اقتراح فقط</span><span>إدارة مستقلة</span></div>
 <div aria-live="polite"><h3 id="mode">تجهيز ومراجعة</h3><p id="ability">أجهّز التصميم والبوست وردود الفروع والجدول. بعد موافقتك أنشر في الموعد حتى لو إنت غايب.</p></div>
 </div>
-</div></section>
-<section class="tint" id="results"><div class="wrap split">
-<div><div class="label">٠٣ &nbsp; / &nbsp; قياس النتائج</div>
-<h2>الزيادة من الحملة <br>ولا عشان الجمعة؟</h2>
-<p>نقارن البيع بأيام مشابهة ونراعي الطقس والمواسم وتغيّر الأسعار. بعد ٢٤ ساعة نراجع الطلبات المكتملة والمرتجعات ونفصل أثر الحملة عن حركة اليوم المعتادة.</p>
-<p class="note">التفاعل لوحده مش دليل على البيع. والربح يفضل غير متاح لو مفيش بيانات تكلفة موثوقة.</p></div>
-<div class="chart motion"><div class="row"><strong>مبيعات يوم الجمعة</strong><small>مثال افتراضي بالجنيه</small></div>
-<div class="bars"><div><i style="--height:64%"></i><b>١٠٬٠٠٠</b><span>يوم عادي</span></div><div><i style="--height:71.68%"></i><b>١١٬٢٠٠</b><span>جمعة متوقعة</span></div><div><i style="--height:80%"></i><b>١٢٬٥٠٠</b><span>جمعة الحملة</span></div></div>
-<p><strong>١٬٣٠٠ جنيه فوق المتوقع.</strong> الفرق تقديري، وممكن عوامل تانية تكون ساهمت فيه.</p></div>
-</div></section>
-<section class="wrap guide" id="tech">
-<div class="label">٠٤ &nbsp; / &nbsp; التفاصيل التقنية</div>
-<h2>جوه فيندورا</h2>
-<p>برنامج واحد بيتثبّت على الجهاز، جواه ٣١ محرك. افتح أي موضوع عشان تعرف دوره وإزاي بيتصل بالباقي.</p>
-<div id="topics">
+</details>
 <details><summary>خريطة المحركات الـ٣١</summary>
 <p><b>١–٨ · البيانات</b> استيراد التقارير، التحقق، تحليل المبيعات، إدارة المنتجات، متابعة الأسعار، مطابقة الأسعار، ربط المصادر وإعداد التقارير.</p>
 <p><b>٩–١٥ · القرار</b> إدارة نماذج الذكاء، اتخاذ القرار التسويقي، التنبؤ، تكوين الباقات، التوصيات والبدائل، تحليل سلوك العملاء وتحليل الربحية عند توفر التكلفة.</p>
