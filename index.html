@@ -3,230 +3,523 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فيندورا | من فاتورة البيع لحملة فطار الجمعة</title>
-<meta name="description" content="تابع مثال فطار الجمعة من فواتير السوبر ماركت لعرض جاهز للنشر، وجرّب بنفسك إزاي تقيس الفرق في المبيعات.">
-<link rel="icon" href="vendora.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="deck.js"></script>
+<title>فيندورا · فكرة المشروع</title>
+<meta name="description" content="عرض يشرح فكرة فيندورا: المشكلة اللي بيحلها، والطريقة اللي الحل بيشتغل بيها، والتجربة الصغيرة قبل بناء النظام الكامل.">
+<meta name="theme-color" content="#041E16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فيندورا · فكرة المشروع">
+<meta property="og:description" content="المشكلة اللي بنحلها، والطريقة اللي الحل بيشتغل بيها، والتجربة الصغيرة قبل بناء النظام الكامل.">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041E16'/%3E%3Cpath d='M18 20l14 26 14-26' fill='none' stroke='%236CC06A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#041E16; --cream:#F2F7F0; --dim:#B7C9BD; --faint:#7E978A;
+  --acc:#6CC06A; --acc2:#2E8F5F; --mint:#A9E39C;
+  --line:rgba(242,247,240,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--cream);
+  font-family:'Cairo','Segoe UI',Tahoma,'Noto Kufi Arabic',sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* ---------- atmosphere ---------- */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.backdrop::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(62% 48% at 80% 4%, rgba(8,112,76,.62), transparent 70%),
+    radial-gradient(58% 46% at 10% 96%, rgba(102,185,100,.12), transparent 70%),
+    linear-gradient(180deg,#06291F,#041E16 58%,#031510);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.o1{width:58vw;height:58vw;top:-18vw;right:-14vw;background:radial-gradient(circle,rgba(8,112,76,.85),transparent 62%);animation:drift1 28s ease-in-out infinite alternate}
+.o2{width:52vw;height:52vw;bottom:-20vw;left:-16vw;background:radial-gradient(circle,rgba(102,185,100,.20),transparent 62%);animation:drift2 34s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4vw,3vw,0) scale(1.08)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(3vw,-3vw,0) scale(.96)}}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 85% at 50% 42%,transparent 42%,rgba(0,0,0,.62))}
+.progress{position:fixed;top:0;right:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.brandChip{display:inline-grid;place-items:center;text-decoration:none;
+  background:linear-gradient(160deg,#F5FCF2,#DCEFD6);border-radius:28%;
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.95)}
+.brandChip svg{display:block}
+.coverMark{display:grid;width:clamp(92px,9.6vw,126px);height:clamp(86px,9vw,118px);margin-bottom:clamp(20px,3vh,32px)}
+.coverMark svg{width:60%;height:auto}
+.cornerMark{position:fixed;top:clamp(14px,2vh,26px);right:clamp(16px,2vw,30px);
+  width:44px;height:41px;z-index:36;opacity:.92;transition:opacity .6s ease,transform .6s ease}
+.cornerMark svg{width:56%;height:auto}
+.cornerMark.hide{opacity:0;transform:translateY(-8px);pointer-events:none}
+@media (max-width:700px){.cornerMark{width:36px;height:33px}}
+/* ---------- structure ---------- */
+main{position:relative;z-index:2}
+.slide{min-height:100svh;display:flex;align-items:center;padding:clamp(64px,10vh,130px) clamp(20px,6vw,100px);position:relative}
+.wrap{width:100%;max-width:920px;margin:0 auto;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2.4vh,26px);
+  font-size:clamp(12px,1.15vw,14px);font-weight:600;color:var(--mint);letter-spacing:.01em;
+}
+.kicker::before{content:"";width:36px;height:1px;background:linear-gradient(270deg,transparent,var(--mint))}
+h1{
+  font-size:clamp(66px,15vw,200px);font-weight:900;line-height:1.06;padding-bottom:.06em;margin:0 0 clamp(14px,2.4vh,24px);
+  background:linear-gradient(180deg,#FFF8EC,#8ED882 60%,#2F8F5F);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{
+  font-size:clamp(27px,4.3vw,56px);font-weight:800;line-height:1.3;
+  margin:0 0 clamp(20px,3vh,34px);max-width:22ch;
+}
+.lead{font-size:clamp(19px,2.2vw,30px);line-height:1.8;color:var(--cream);max-width:30ch;margin:0;font-weight:600}
+p{font-size:clamp(16px,1.55vw,21px);line-height:2.05;color:var(--dim);max-width:70ch;margin:0 0 16px}
+p:last-child{margin-bottom:0}
+strong{color:var(--cream);font-weight:600}
+.turn{font-size:clamp(19px,1.95vw,26px);line-height:1.85;color:var(--cream);font-weight:600;max-width:48ch}
+.motif{
+  position:absolute;left:-18px;top:50%;transform:translateY(-50%) rotate(-2.5deg);
+  width:112px;height:400px;border:1px solid rgba(245,239,230,.06);border-radius:6px;
+  pointer-events:none;
+}
+.motif::before{content:"";position:absolute;inset:30px 16px 46px;background:repeating-linear-gradient(180deg,rgba(245,239,230,.055) 0 1px,transparent 1px 29px)}
+.motif::after{content:"";position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:30px;height:2px;border-radius:2px;background:rgba(108,192,106,.2)}
+@media (max-width:1100px){.motif{display:none}}
+.hint{display:flex;align-items:center;gap:10px;margin-top:clamp(34px,6vh,64px);color:var(--faint);font-size:14px}
+.hint i{display:block;width:1px;height:26px;background:linear-gradient(180deg,var(--acc),transparent);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25;transform:translateY(-4px)}50%{opacity:1;transform:translateY(4px)}}
+.heroArt{position:absolute;left:-6%;top:50%;transform:translateY(-50%);width:min(64vw,720px);pointer-events:none;opacity:.85}
+.heroArt svg{width:100%;height:auto;display:block;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.heroArt{left:-30%;width:110vw;opacity:.5}}
+/* ---------- components ---------- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 clamp(22px,3vh,32px)}
+.step{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+  font-size:clamp(14px,1.25vw,17px);color:var(--cream);
+}
+.step b{color:var(--acc);font-weight:800}
+.step.q{border-style:dashed;border-color:rgba(108,192,106,.5);color:var(--acc);font-weight:800;min-width:56px;justify-content:center}
+.arrow{color:var(--faint);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(12px,1.6vw,18px);margin:0 0 clamp(22px,3vh,32px)}
+.card{
+  padding:clamp(20px,2vw,28px);border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  box-shadow:0 40px 80px -60px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(108,192,106,.35)}
+.card h3{margin:0 0 10px;font-size:clamp(17px,1.6vw,21px);font-weight:700;color:var(--cream);line-height:1.55}
+.card p{font-size:clamp(14px,1.25vw,16px);line-height:1.9;margin:0;color:var(--dim)}
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,9vw,140px);position:relative;margin:0 0 clamp(24px,3.4vh,36px)}
+.gap .side{
+  padding:clamp(20px,2vw,28px);border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+}
+.gap .side h3{margin:0 0 6px;font-size:clamp(16px,1.5vw,20px);font-weight:700}
+.gap .side span{font-size:13px;color:var(--faint)}
+.gap::after{
+  content:"؟";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(54px,6vw,78px);height:clamp(54px,6vw,78px);border-radius:50%;
+  display:grid;place-items:center;background:var(--ink);
+  border:1px dashed rgba(108,192,106,.5);color:var(--acc);
+  font-size:clamp(22px,2.6vw,34px);font-weight:800;
+}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin:0 0 14px}
+.node{padding:clamp(18px,2vw,26px) 14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s}
+.node:hover{transform:translateY(-4px);border-color:rgba(108,192,106,.35)}
+.node b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--acc);margin-bottom:6px}
+.node span{font-size:clamp(14px,1.3vw,17px);color:var(--cream);font-weight:600}
+.loopback{display:flex;align-items:center;gap:8px;margin:0 0 clamp(22px,3vh,32px);font-size:13px;color:var(--faint)}
+.bars{display:grid;gap:16px;max-width:620px;margin:0 0 clamp(22px,3vh,32px)}
+.bar{display:grid;grid-template-columns:160px 1fr;align-items:center;gap:18px;font-size:14px;color:var(--dim)}
+.track{display:block;height:14px;border-radius:7px;background:rgba(245,239,230,.055);overflow:hidden}
+.track i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:0 0 26px -6px rgba(108,192,106,.75)}
+.bar.base .track i{background:rgba(245,239,230,.22);box-shadow:none}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:0 0 clamp(22px,3vh,32px)}
+.role{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.028);border-right:2px solid var(--acc)}
+.role b{display:block;color:var(--cream);font-weight:700;margin-bottom:6px;font-size:clamp(15px,1.4vw,18px)}
+.role span{color:var(--dim);font-size:14px;line-height:1.8}
+.limits{list-style:none;padding:0;margin:0 0 clamp(22px,3vh,32px);display:grid;gap:14px;max-width:780px}
+.limits li{display:flex;gap:14px;align-items:flex-start;font-size:clamp(16px,1.5vw,20px);line-height:1.9;color:var(--dim)}
+.limits li::before{content:"✕";flex:none;margin-top:9px;font-size:13px;color:var(--acc)}
+.pilot{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin:0 0 clamp(24px,3.4vh,36px)}
+.pilot div{
+  padding:clamp(18px,2vw,24px) 16px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(108,192,106,.12),rgba(255,255,255,.02));
+  border:1px solid rgba(108,192,106,.22);
+}
+.pilot b{display:block;font-size:12px;color:var(--acc);margin-bottom:8px;font-weight:700}
+.pilot span{color:var(--cream);font-size:clamp(15px,1.4vw,18px);font-weight:600;line-height:1.6}
+.quote{
+  margin:clamp(20px,3vh,30px) 0 0;padding:6px 22px;border-right:3px solid var(--acc);
+  font-size:clamp(19px,2vw,27px);line-height:1.75;font-weight:700;color:var(--cream);max-width:42ch;
+}
+.tech{display:grid;max-width:860px;margin:0 0 clamp(20px,3vh,28px)}
+.tech div{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:clamp(14px,1.3vw,17px)}
+.tech div:last-child{border-bottom:1px solid var(--line)}
+.tech b{color:var(--cream);font-weight:600}
+.tech span{color:var(--dim);line-height:1.8}
+.foot{margin-top:clamp(28px,5vh,52px);font-size:13px;color:var(--faint);letter-spacing:.02em}
+/* ---------- rail ---------- */
+.rail{position:fixed;left:clamp(10px,1.8vw,26px);top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:12px}
+.rail a{display:block;width:7px;height:7px;border-radius:50%;background:rgba(245,239,230,.18);transition:.35s}
+.rail a.on{background:var(--acc);transform:scale(1.2);box-shadow:0 0 0 4px rgba(108,192,106,.13)}
+/* ---------- reveal ---------- */
+html.js .r{opacity:0;transform:translateY(26px);transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .r.in{opacity:1;transform:none}
+@media (max-width:820px){
+  .rail{display:none}
+  .gap{grid-template-columns:1fr;gap:26px}
+  .gap::after{position:static;transform:none;margin:0 auto}
+  .loop,.pilot{grid-template-columns:1fr 1fr}
+  .tech div{grid-template-columns:1fr;gap:4px}
+  .bar{grid-template-columns:110px 1fr}
+  h2{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .r{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.r{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body id="top">
-<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
-<symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C14 9 15 10 24 12 15 14 14 15 12 24 10 15 9 14 0 12 9 10 10 9 12 0Z"/></symbol>
-<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
-<symbol id="tag" viewBox="0 0 24 24"><path d="M3 4v8l9 9 9-9-9-9H4Z"/><circle cx="8" cy="8" r="1"/></symbol>
-<symbol id="growth" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-10m-7 0h7v7M3 21h18"/></symbol>
-
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="vendoraMark" viewBox="0 0 56 52">
+    <path fill="#08704c" d="M1 7h8q9 0 13 9l8 17L42 8h13L36 46q-2 4-8 4t-8-4Z"/>
+    <path fill="#66b964" d="M25 20C21 8 28 1 43 1c-1 12-6 19-18 19Z"/>
+  </symbol>
 </svg>
-<a class="skip" href="#intro">تخطّي التنقل</a>
-<header><div class="wrap bar">
-<a class="brand" href="#top" dir="ltr"><img width="44" height="44" src="vendora.svg" alt="">Vendora</a>
-<button id="menu" aria-label="قائمة الأقسام" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="links" aria-label="أقسام العرض"><a href="#intro">المشكلة</a><a href="#journey">الحل</a><a href="#factors">١٤ عامل</a><a href="#control">النشر</a><a href="#shop">الطلب</a><a href="#results">العائد</a></nav>
-<a class="techlink" href="#tech"><svg><use href="#code"/></svg><span>التفاصيل التقنية</span><span class="short">التفاصيل</span></a>
-</div><div id="progress"></div></header>
+<a class="brandChip cornerMark" id="cornerMark" href="#s1" aria-label="فيندورا"><svg viewBox="0 0 56 52"><use href="#vendoraMark"/></svg></a>
+<div class="backdrop"><span class="orb o1"></span><span class="orb o2"></span></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="progress" id="bar"></div>
+<nav class="rail" id="rail" aria-label="أقسام العرض"></nav>
+
 <main>
-<section id="intro" class="wrap split hero">
-<div class="copy">
-<div class="label"><svg><use href="#spark"/></svg> فيندورا لتسويق السوبر ماركت</div>
-<h1>العرض اتشاف،<br><span>بس زوّد البيع؟<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q145 -6 397 11Q204 6 3 17" fill="#ffca52"/></svg></span></h1>
-<p>كل خميس بتختار أصناف وتنزل بوست. الجمعة البيع بيزيد، بس اليوم ده أصلًا زحمة. إزاي تعرف إذا كان العرض يستاهل يتكرر؟</p><p class="introAnswer"><strong>فيندورا</strong> برنامج تسويق بالذكاء الاصطناعي. فكرته إنه يقرأ فواتيرك، ويقترح باقة من خلال <a href="#factors">١٤ عامل</a>، ويجهّز الحملة ويقيس نتيجتها معاك.</p>
-<div class="actions"><a class="cta" href="#journey">شوف حل فيندورا <svg><use href="#arrow"/></svg></a><span>مثال توضيحي قبل التنفيذ</span></div>
-</div>
-<div class="scene">
-<div class="orbit"><i></i><i></i></div>
-<img id="basket" src="basket.png" width="1254" height="1254" alt="سلة تضم خبزًا وحليبًا وخضارًا وجبنًا، مثال لتجميع منتجات في باقة واحدة">
-<div class="float f1"><svg><use href="#growth"/></svg>مبيعات الجمعة</div>
-<div class="float f2"><svg><use href="#tag"/></svg>باقة الفطار</div>
-<svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
-</div>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="heroArt" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="240" stroke="rgba(108,192,106,.13)" stroke-width="1" stroke-dasharray="2 10"/>
+      <circle cx="300" cy="300" r="180" stroke="rgba(245,239,230,.05)" stroke-width="1"/>
+      <circle cx="300" cy="60" r="7" fill="rgba(108,192,106,.5)"/>
+      <circle cx="540" cy="300" r="7" fill="rgba(108,192,106,.3)"/>
+      <circle cx="300" cy="540" r="7" fill="rgba(108,192,106,.3)"/>
+      <circle cx="60" cy="300" r="7" fill="rgba(108,192,106,.3)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="brandChip coverMark r"><svg viewBox="0 0 56 52" role="img" aria-label="فيندورا"><use href="#vendoraMark"/></svg></div>
+    <div class="kicker r" style="--d:.04s">فكرة مشروع · ديسمبر ٢٠٢٦</div>
+    <h1 class="r" style="--d:.06s">فيندورا</h1>
+    <p class="lead r" style="--d:.12s">إنك تعرف الحملة نفعت ولا لأ. مش تحس إنها نفعت.</p>
+    <p class="r" style="--d:.18s;max-width:56ch;margin-top:26px">العرض ده بيشرح المشكلة اللي بنحلها، والطريقة اللي الحل بيشتغل بيها، والتجربة الصغيرة اللي هنعملها قبل ما نبني النظام كله. انزل بالماوس، كل شاشة بتكمّل اللي قبلها.</p>
+    <div class="hint r" style="--d:.26s"><i></i><span>انزل</span></div>
+  </div>
 </section>
-<section class="dark" id="journey"><div class="wrap split flow">
-<div><div class="label">٠١ &nbsp; / &nbsp; الحل</div>
-<h2>نبدأ من فاتورة البيع</h2>
-<p>بترفع تقرير مبيعات الكاشير أو بتحطّه في مجلد فيندورا بيتابعه. البرنامج يجمع بنود كل فاتورة، ويقارن صباح الجمعة بباقي الأيام على مدار ٤ أسابيع.</p>
-<p>في المثال ده، العيش والجبنة والطماطم واللبن ظهروا مع بعض في ٣٠ من كل ١٠٠ فاتورة صباح الجمعة، مقابل ١٠ من كل ١٠٠ صباح باقي الأيام. عشان كده فيندورا رشّحهم في <strong>باقة فطار الجمعة</strong>.</p>
-<details class="proof"><summary>إزاي عرف إن المنتجات دي بتتباع سوا؟</summary>
-<p>لو المخبز باع ١٠٠ كيس عيش والتلاجة باعت ١٠٠ عبوة جبنة، ممكن كل واحد فيهم راح لعميل مختلف. عشان كده فيندورا بيعدّ الفواتير اللي بتضم المجموعة كلها، ويقسمها على عدد الفواتير في نفس الفترة. الأرقام هنا للتوضيح.</p>
-<p>قبل الحساب بيستبعد التكرار والإلغاءات، وبيفصل العبوات المختلفة. لو التقرير فيه إجمالي بيع كل صنف من غير تفاصيل الفواتير، يقدر يوضح حركة الصنف لكن ما يقدرش يثبت إنهم اتباعوا مع بعض.</p>
-</details></div>
-<div class="paper motion">
-<div class="row"><strong>باقة فطار الجمعة</strong><svg class="ticketIcon"><use href="#tag"/></svg></div>
-<small>مثال لأسعار البيع بالجنيه</small>
-<div class="receipt"><span>عيش فينو · ٦ أرغفة</span><b>٣٠</b></div>
-<div class="receipt"><span>جبنة بيضا · ٢٥٠ جم</span><b>٦٠</b></div>
-<div class="receipt"><span>طماطم · نصف كيلو</span><b>١٠</b></div>
-<div class="receipt"><span>لبن · لتر</span><b>٥٠</b></div>
-<div class="receipt total"><b>مجموع الأصناف</b><b>١٥٠ جنيه</b></div>
-<p class="ticketNote">الزبون يوفّر وقت اختيار الفطار. السعر هنا مجموع أسعار النهارده، من غير خصم أو رسوم إضافية للباقة.</p>
-</div><a class="next" href="#factors">إيه تاني بيأثر على الاختيار؟ <svg><use href="#arrow"/></svg></a></div></section>
-<section id="factors" class="wrap factorLayout">
-<div class="factorLead">
-<div class="label">٠٢ &nbsp; / &nbsp; اختيار الفكرة</div>
-<h2><em>١٤ عامل</em><br>ورا اختيار العرض</h2>
-<p>تكرار الأصناف في الفاتورة رشّح الفطار. إنما لو اللبن خلص، أو الفرع عنده طلبات متأخرة، هل ننزل نفس البوست في نفس الوقت؟</p>
-<p>فيندورا يراجع العوامل اللي ليها علاقة بالحملة وبياناتها متاحة. الأول نسأل هل فيه احتياج؟ بعدين نستبعد أي صنف مش متاح ونراجع السعر. آخر خطوة نختار وقت الفرع يقدر فيه ينفّذ الطلبات.</p>
-<p class="note">افتح أي عامل عشان تشوف مثال لقرار بيتغيّر بسببه.</p>
-<a class="next" href="#try">جرّب قرار فطار الجمعة <svg><use href="#arrow"/></svg></a>
-</div>
-<div class="factorList"><button type="button" id="expand" aria-controls="factorRows" aria-expanded="false">عرض كل الأمثلة</button><div id="factorRows"><details class="factor"><summary><span class="rank">٠١</span><span>المناسبات والأعياد<small>احتياج البيت بيتغيّر قبل المناسبة وأثناءها. توقيت الحملة ومحتواها بيتغيّروا معاه.</small></span></summary><p>قبل رمضان بأسبوع، فيندورا يراجع مشتريات الموسم السابق ويقترح سلة تجهيز فيها زيت وأرز وتمر. أثناء الشهر، يركّز على مكونات سحور الليلة. نفس المنطق ينطبق على العيدين والميلاد والقيامة والعودة للمدارس.</p></details>
-<details class="factor"><summary><span class="rank">٠٢</span><span>توقّعات الطقس<small>التوقع بيساعدنا نجهّز قبل ما الجو يتغيّر، ونراجع الفكرة تاني وقت النشر.</small></span></summary><p>لو متوقع مطر شديد بكرة الظهر، نجهز الليلة باقة شوربة عدس وجزر وبصل. نقترح نشرها بكرة الصبح عشان الطلب يوصل قبل المطر. لو التوقع اتغيّر، نراجع التوقيت أو نستبعد الفكرة.</p></details>
-<details class="factor"><summary><span class="rank">٠٣</span><span>المكان وسهولة الوصول<small>بنراجع منطقة خدمة الفرع والطرق ومدة الوصول قبل ما نوعد بتوصيل في وقت معيّن.</small></span></summary><p>منطقتين على نفس المسافة، لكن الطريق لواحدة فيهم بياخد وقت أطول. نقترح عرضها بدري أو نراجع إمكانية التوصيل. البوست العام يخاطب المنطقة، واستخدام موقع العميل داخل التطبيق يتطلب إذنه وتوفر الربط.</p></details>
-<details class="factor"><summary><span class="rank">٠٤</span><span>دورة الشراء الأسبوعية والشهرية<small>نقارن أحجام السلال على مدار الشهر والأسبوع عشان نختار بين مقاضي كبيرة وطلب صغير.</small></span></summary><p>نجرب فرضية إن شراء المقاضي بيزيد من يوم ٢٠ لحد يوم ١٠ من الشهر التالي. لو الفواتير بتأكدها، نقترح باقة شهرية. لو الشراء المتكرر آخر الأسبوع أوضح، نجهّز احتياجات أسبوع. ما بنفترضش دخل أي شخص.</p></details>
-<details class="factor"><summary><span class="rank">٠٥</span><span>توافر الصنف وحركته<small>فيندورا يراجع حالة البيع في التطبيق وحركة الصنف في الفواتير قبل ما يرشحه.</small></span></summary><p>لو اللبن خلص، نوقف ترشيح الباقة بصورتها الحالية ونراجع عبوة بديلة مع المسؤول. ولو التطبيق بيقول «متاح» من غير كمية، نطلب تأكيد الفرع قبل الترويج الواسع. ضعف البيع لوحده مش دليل إن المنتج راكد.</p></details>
-<details class="factor"><summary><span class="rank">٠٦</span><span>الربحية لما تتوفر التكلفة<small>باقة مبيعاتها أعلى ممكن تسيب عائد أقل بعد تكلفة البضاعة والتجهيز.</small></span></summary><p>لو الإدارة وفّرت تكاليف موثوقة، نقارن باقتين بيحلّوا نفس الاحتياج بعد حساب البضاعة والتغليف والتوصيل اللي بيتحمله المتجر. في النطاق الحالي تكلفة المورد مش مطلوبة، فالربح يفضل «غير متاح» بدل تخمينه.</p></details>
-<details class="factor"><summary><span class="rank">٠٧</span><span>الأصناف اللي بتتكرر في نفس السلة<small>تكرار شراء منتجات مع بعض بيدينا سبب نجمعها في طلب واحد.</small></span></summary><p>ده اللي رشّح باقة الفطار. في مثال الفواتير، نسبة وجود الأربع أصناف مع بعض صباح الجمعة ٣٠٪ مقابل ١٠٪ في الصبح العادي. ده يخلّي الفكرة تستاهل التجربة، ونتيجة البيع بعد الحملة هي اللي هتساعدنا نقرر نكررها ولا لأ.</p></details>
-<details class="factor"><summary><span class="rank">٠٨</span><span>الوقت اللي العميل محتاجه للشراء<small>بنبدأ من وقت الاحتياج ونرجع لورا بوقت مشاهدة البوست والطلب والتجهيز والتوصيل.</small></span></summary><p>لو الفطار الساعة ٨ الصبح، ناس كتير بتكون اشترت مكوناته من بالليل. عشان كده بنجرب الخميس ٧ مساءً بدل بوست صباح الجمعة. ونفس الفكرة للانش بوكس قبل يوم المدرسة.</p></details>
-<details class="factor"><summary><span class="rank">٠٩</span><span>طبيعة المنطقة ومواعيدها<small>بنراجع نمط الحياة حوالين كل فرع ونختبره قدام المبيعات الفعلية.</small></span></summary><p>لو فرع جنب ورش بيبيع وجبات خفيفة قبل الاستراحة، نجهّز البوست قبلها. فرع في منطقة مصيفية ممكن يبيع مياه وسناكس أكتر في الويك إند. نراجع فواتير كل فرع قبل تعميم أي توقيت.</p></details>
-<details class="factor"><summary><span class="rank">١٠</span><span>تكلفة التوصيل على السلة<small>العميل بيقرر بناءً على إجمالي اللي هيدفعه، بما فيه التوصيل.</small></span></summary><p>لو التوصيل ٣٥ جنيه في مثالنا، طلب جبنة بـ٦٠ يبقى ٩٥ جنيه. طلب باقة بـ١٥٠ يبقى ١٨٥. لو محتاج الأصناف الأربعة أصلًا يقدر يطلبهم مرة واحدة. بنعرض الرسوم بوضوح ومابنوعدش بتوصيل مجاني.</p></details>
-<details class="factor"><summary><span class="rank">١١</span><span>قدرة الفرع على تجهيز الطلبات<small>قبل ما نزوّد الطلب، نراجع الزحمة وعدد الطلبات المفتوحة وانتظار المندوب.</small></span></summary><p>الكاشير يقدر يسجل «هادي» أو «زحمة». فيندورا يقارن التقدير بتوقيت الفواتير والطلبات تحت التجهيز. لو متوقع تأخير، يوصي بتأجيل البوست أو تقليل عدد الصفحات المشاركة. لو البيانات ناقصة، يرجع للمسؤول.</p></details>
-<details class="factor"><summary><span class="rank">١٢</span><span>نية الشراء من المفضلة<small>حفظ منتج من غير شرائه يفتح فرصة لتنبيه مفيد لو سعره نزل فعلًا.</small></span></summary><p>عميل حفظ عبوة زيت لتر. لو نفس العبوة بقت أرخص أو دخلت في عرض أوفر، التطبيق يقدر ينبهه بموافقته لو الربط متاح. لو اشتراها بالفعل أو أوقف التنبيهات، ما نبعتش تذكير لنفس الفرصة.</p></details>
-<details class="factor"><summary><span class="rank">١٣</span><span>عروض الموردين والكميات الإضافية<small>نلفت نظر الإدارة لفرصة في دفعة توريد، ونراجع شروطها قبل ما تتحول لعرض للعميل.</small></span></summary><p>لو المورد بيدي عبوة إضافية مع كل ١٠ عبوات، نراجع الكمية ومدة العرض وطريقة تسجيلها مع الحسابات. الإدارة تقرر إذا كانت هتعتمد عرض. البونص اللي أخده المتجر مش خصم تلقائي للزبون.</p></details>
-<details class="factor"><summary><span class="rank">١٤</span><span>تراجع العميل بسبب السعر<small>نفرّق بين اعتراض على الغلاء وسعر رف مختلف عن الكاشير، ونقترح حل لكل حالة.</small></span></summary><p>في تجربة محدودة، الموظف يسجل سبب تراجع العميل باختصار. لو البطاقة قديمة، ننبه الإدارة لتصحيحها. لو السعر أعلى من الميزانية، نعرض عبوة أصغر أو بديل مع سعر الوحدة. تكرار الاعتراض يرفع توصية بمراجعة الصنف.</p></details>
-</div></div></section>
-<section id="try" class="tint"><div class="wrap split">
-<div><div class="label">تجربة تفاعلية &nbsp; / &nbsp; قبل النشر</div>
-<h2>نفس الفطار،<br>بس الظروف اتغيّرت</h2>
-<p>اختار حالة وشوف إيه اللي فيندورا هيقترحه وليه. المحاكاة بتغيّر التوصية بس، عشان تقدر تقارن الحالات قبل ما نكمّل بمثال الباقة المتاحة.</p>
-<div class="picks" role="group" aria-label="حالة الفرع وقت الحملة"><button aria-pressed="true">كله متاح</button><button aria-pressed="false">اللبن خلص</button><button aria-pressed="false">الفرع زحمة</button><button aria-pressed="false">السعر اتغيّر</button></div></div>
-<div class="decision post motion" aria-live="polite"><div class="label"><svg><use href="#spark"/></svg>التوصية في الحالة دي</div><h3 id="recommend">جهّز البوست للمراجعة</h3><p id="reason">الفرع أكّد توافر الأصناف، والأسعار مطابقة وحركة الطلبات عادية. نعرض الباقة بـ١٥٠ جنيه ونقترح الخميس الساعة ٧ مساءً.</p><a class="next" href="#control">شوف مسودة الباقة المتاحة <svg><use href="#arrow"/></svg></a></div>
-</div></section>
-<section id="control"><div class="wrap split flow">
-<div><div class="label">٠٣ &nbsp; / &nbsp; التنفيذ</div>
-<h2>من الباقة لبوست<br>مساء الخميس</h2>
-<p>الأسرة محتاجة الفطار الصبح، فبنقترح نوصل لها قبل ما تنزل تشتري بالليل. فيندورا يطابق أحجام العبوات بأسعار التطبيق، ويجهّز صورة ونص وموعد للنشر.</p>
-<p>إنت تراجع المسودة وتقول في الشات «كبّر السعر في الصورة». تشوف التعديل فورًا وتوافق مرة واحدة. لو السعر اتغيّر قبل النشر ترجع لك المسودة، وإلا البوست ينزل في معاده حتى لو إنت غايب.</p><details class="proof"><summary>لو عندي أكتر من فرع، مين ينشر؟</summary><p>ممكن تختار صفحة واحدة أو حملة موحّدة أو تحدّي ودي بين فرعين أو تلاتة. في مثال الفطار، صفحة تبدأ بالباقة، والتانية ترد بميم عن الشاي، والتالتة تقترح تكملة للفطار. الأدوار بتتغير كل مرة، والردود بين الصفحات من غير تصويت أو إساءة.</p><p>بتراجع الصور والتعليقات والمواعيد مع بعض. لو أول بوست اتلغى، الردود المبنية عليه تتوقف. وحدود النشر وفترات الراحة تمنع تكرار نفس الفكرة لحد الإزعاج.</p></details>
-</div>
-<div class="post motion">
-<div class="row postTop"><strong>معاينة منشور فيسبوك</strong><small>محاكاة</small></div>
-<div class="art"><div><b>فطار الجمعة</b><strong>١٥٠ جنيه</strong></div><img src="basket.png" width="1254" height="1254" alt="سلة فطار الجمعة"></div>
-<p>فطار بكرة في طلب واحد. عيش فينو وجبنة بيضا وطماطم ولبن. اطلب الباقة من تطبيق الماركت.</p>
-<div class="approve"><button class="cta" id="approve" aria-pressed="false">جرّب اعتماد البوست</button><span id="status" role="status">الخميس · ٧ مساءً</span></div>
-</div><a class="next" href="#shop">إيه اللي بيحصل بعد البوست؟ <svg><use href="#arrow"/></svg></a></div></section>
-<section class="dark" id="shop"><div class="wrap split flow">
-<div><div class="label">٠٤ &nbsp; / &nbsp; من الإعلان للطلب</div>
-<h2>العميل شاف الفطار.<br>هيطلبه إزاي؟</h2>
-<p>لو تطبيق المتجر بيدعم فتح سلة جاهزة، رابط البوست يعرض الأصناف والكميات. العميل يقدر يشيل اللي عنده ويشوف الإجمالي ورسوم التوصيل قبل التأكيد. ولو الربط مش متاح، البوست يوضح القائمة وطريقة الطلب المعتادة.</p>
-<p>ممكن الإعلان ينزل على صفحة فرع، والطلب يجهّزه فرع تاني. بنسجّل مصدر الحملة وفرع التنفيذ كل واحد لوحده، ونحسب البيع مرة واحدة.</p>
-<details class="proof"><summary>ولو العميل سأل أو اشتكى؟</summary>
-<p>لو سأل عن سعر اللبن وفيه أكتر من حجم، فيندورا يسأله عن الحجم الأول ويجيب السعر من الكتالوج. لو السعر مش مؤكد يحوّل السؤال للمسؤول.</p>
-<p>لو الطلب ناقص، الرد العام يبدأ باعتذار ودعوة للخاص. هناك نطلب التفاصيل الضرورية ونبلغه إن الفريق هيرد في أقرب وقت وننبّه المسؤول. من غير نشر رقم العميل أو وعد بتعويض.</p></details></div>
-<div class="cart post motion"><div class="row"><strong>سلة العميل</strong><small>مثال تفاعلي</small></div>
-<p>عندك لبن في البيت؟ شيل العلامة وشوف الإجمالي بيتغيّر إزاي.</p>
-<div class="receipt"><span>عيش وجبنة وطماطم</span><b>١٠٠ جنيه</b></div>
-<label class="receipt" for="milk"><span><input type="checkbox" id="milk" checked> لبن · لتر</span><b id="milkAmount">٥٠ جنيه</b></label>
-<div class="receipt"><span>توصيل افتراضي</span><b>٣٥ جنيه</b></div>
-<div class="receipt total" aria-live="polite"><b>الإجمالي</b><b id="total">١٨٥ جنيه</b></div></div>
-<a class="next" href="#results">إزاي نعرف إذا كان العرض نجح؟ <svg><use href="#arrow"/></svg></a></div></section>
-<section class="tint" id="results"><div class="wrap split">
-<div><div class="label">٠٥ &nbsp; / &nbsp; العائد</div>
-<h2>هل نكرّر الباقة؟</h2>
-<p>بعد ٢٤ ساعة، فيندورا يقارن مبيعات أصناف الفطار بأيام جمعة مشابهة، بعد خصم المرتجعات. في مثالنا، متوسط آخر ٤ أيام جمعة مشابهة ١١٬٢٠٠ جنيه. لو البيع وصل لـ١٢٬٥٠٠ يبقى الفرق ١٬٣٠٠ جنيه فوق المتوقع.</p>
-<p class="note">حرّك المؤشر وشوف إمتى تكرّر الباقة وإمتى تراجعها. الفرق في المبيعات تقديري وممكن يتأثر بعوامل تانية. حساب الربح محتاج بيانات التكلفة.</p>
-<details class="proof"><summary>ليه ما نقارنش بيوم عادي؟</summary>
-<p>لو قارنا بـ١٠ آلاف جنيه، الفرق هيبان ٢٬٥٠٠. لكن الجمعة متوقع تبيع ١٬٢٠٠ زيادة أصلًا. عشان كده بنطرح ١١٬٢٠٠ من مبيعات جمعة الحملة. ولو فيه موسم أو تغير أسعار أو صنف خلص، لازم نوضح ده قبل الحكم.</p>
-<p>نراجع كمان عدد الطلبات المكتملة ومتوسط السلة والإلغاءات وشكاوى التأخير. لو عندنا رابط حملة متتبع نقدر نعرف الطلبات اللي جت منه. من غير الربط، نقدر نقيس التغيّر العام بس. ما نجمعش فاتورة الكاشير على نفس الطلب المسجّل في التطبيق.</p></details>
-<details class="proof"><summary>إيه اللي بيتحسّن المرة الجاية؟</summary>
-<p>لو الباقة اتباعت كويس لكن التوصيل اتأخر، فيندورا يقترح يبدأ أبكر أو يخفف الترويج وقت الضغط. لو عدّلت صورة واحدة، يقارن النسختين من غير افتراض إنك عايز نفس التعديل دايمًا. سبب الرفض اختياري، وتقدر تعدّل التفضيلات أو تخليه ينساها.</p></details>
-</div>
-<div class="chart motion">
-<div class="row"><strong>مبيعات أصناف الفطار</strong><small>مثال بالجنيه</small></div>
-<div class="bars"><div><i style="--height:64%"></i><b>١٠٬٠٠٠</b><span>يوم عادي</span></div><div><i style="--height:71.68%"></i><b>١١٬٢٠٠</b><span>الجمعة المتوقعة</span></div><div><i id="soldBar" style="--height:80%"></i><b id="sold">١٢٬٥٠٠</b><span>جمعة الحملة</span></div></div>
-<label for="sales">غيّر مبيعات جمعة الحملة</label>
-<input id="sales" type="range" min="9000" max="14000" step="100" value="12500">
-<div class="verdict" aria-live="polite"><strong id="diff">١٬٣٠٠ جنيه فوق المتوقع</strong><p id="advice">جرّب تكرار الباقة جمعة تانية عشان تتأكد إن الزيادة بتتكرر.</p></div>
-</div></div></section>
-<section class="wrap guide" id="tech">
-<div class="takeaway"><h2>إيه اللي كسبته من الرحلة؟</h2>
-<p><strong>كصاحب ماركت،</strong> بتراجع اقتراح له سبب واضح بدل ما تجمع الأسعار وتبدأ التصميم من الصفر كل أسبوع. وبعد النشر بتشوف إذا كان يستاهل يتكرر ولا محتاج تعديل.</p>
-<p><strong>كعميل،</strong> بتشوف فكرة وجبة في وقت مناسب، وتختار اللي ناقصك بس وتعرف التكلفة قبل ما تطلب.</p></div>
-<div class="label">للي حابب يعرف أكتر</div>
-<h2>إزاي فيندورا بيشتغل؟</h2>
-<p>فيندورا لسه في مرحلة التخطيط. التصوّر بيجمع ٣١ محرك جوه برنامج واحد. كل محرك مسؤول عن مهمة، وبيسلّم نتيجتها للي بعده. افتح أي سؤال للتفاصيل.</p>
-<div id="topics">
-<details><summary>إيه اللي محتاج موافقتك؟</summary>
-<p>مثال فطار الجمعة على المستوى التاني. جرّب تحريك المؤشر عشان تعرف حدود كل مستوى. السعر والخصم دايمًا من اختصاص المسؤول المخوّل.</p>
-<div class="panel">
-<div class="row"><label for="level">مستوى الاستقلالية</label><b id="num">٢ من ٥</b></div>
-<input type="range" min="1" max="5" value="2" step="1" id="level">
-<div class="row ends"><span>اقتراح فقط</span><span>إدارة مستقلة</span></div>
-<div aria-live="polite"><h3 id="mode">تجهيز ومراجعة</h3><p id="ability">أجهّز التصميم والبوست وردود الفروع والجدول. بعد موافقتك أنشر في الموعد حتى لو إنت غايب.</p></div>
-</div>
-</details>
-<details><summary>إزاي نبدأ لو المتجر لسه مش مربوط؟</summary>
-<p>أول تشغيل، المالك يضيف اسم الماركت واللوجو والفروع وصفحاتها ويحدد مصدر الأسعار والتقارير وخدمات الذكاء والنسخ الاحتياطي. فحص الجاهزية يبيّن له إيه المتاح وإيه اللي لسه محتاج ربط.</p>
-<p>بتقرير مبيعات تفصيلي بس نقدر نختبر تحليل السلال. كتالوج منتجات بأسعار وصور معتمدة يخلّينا نجهّز مسودة عرض. النشر الفعلي محتاج صلاحية الصفحة، والسلة الجاهزة والإشعارات محتاجة دعم من التطبيق. كل خطوة نختبرها ببيانات افتراضية قبل التشغيل الحقيقي.</p></details>
-<details><summary>إيه كمان يقدر مساعد التسوق يقدّمه؟</summary>
-<p><b>المقاضي المتكررة.</b> بموافقة العميل، يقدر يفكّره بصنف قرب يخلص أو يرجّع سلة الشهر اللي فات ويعرض تغيّر الأسعار والتوافر قبل التأكيد.</p>
-<p><b>الوصفات.</b> لو بيجهّز بشاميل وعنده كل حاجة إلا الزبدة، المساعد يقترحها. ولو دخل المكونات الموجودة في البيت، يرشّح وصفة وقائمة بالنواقص بس.</p>
-<p><b>الميزانية.</b> العميل يحدد عدد الأفراد والأيام والميزانية. المساعد يحسب المكونات المشتركة مرة واحدة ويقترح بدائل لو المبلغ مش كافي. أي إضافة للسلة باختيار العميل. المزايا دي مرتبطة بدعم التطبيق.</p></details>
-<details><summary>خريطة المحركات الـ٣١ ووظيفة كل واحد</summary><p>المحرك جزء جوه البرنامج مسؤول عن شغل محدد. مثلًا لو سعر الجبنة اتغيّر، محرك الأسعار يبلّغ محرك الحملات، والموافقات ترجع المسودة للمراجعة قبل ما النشر يكمل.</p><h3>البيانات</h3><ol class="engines" start="1"><li><b>استيراد التقارير</b> — يستقبل ملف البيع من المسؤول أو من المجلد المراقب ويسجل مصدره وفترته.</li>
-<li><b>التحقق</b> — يراجع الأعمدة والقيم ويعزل الأخطاء عشان ما تدخلش في التحليل.</li>
-<li><b>تحليل المبيعات</b> — يحسب عدد الفواتير وقيمتها ومتوسط السلة وتكرار الأصناف مع بعض.</li>
-<li><b>إدارة المنتجات</b> — يربط كل عبوة باسمها وصورتها وحجمها وحالة توافرها.</li>
-<li><b>متابعة الأسعار</b> — يرصد التغيير في سعر التطبيق ويحدد المسودات والمنشورات المتأثرة.</li>
-<li><b>مطابقة الأسعار</b> — يقارن سعر نفس العبوة في التطبيق وتقرير الكاشير وينبّه للاختلاف.</li>
-<li><b>ربط المصادر</b> — يطابق الأصناف والفروع والطلبات بمعرّفاتها، ويعرض الحالات الغامضة للمراجعة.</li>
-<li><b>التقارير</b> — يعرض النتائج مع الفترة ومصدر الأرقام وأي بيانات ناقصة.</li>
-</ol><h3>الذكاء واتخاذ القرار</h3><ol class="engines" start="9"><li><b>إدارة النماذج</b> — يختار من النماذج المسموحة لكل مهمة حسب الإعدادات والموارد والميزانية.</li>
-<li><b>القرار التسويقي</b> — يجمع العوامل المناسبة ويشرح سبب ترشيح الفكرة أو تأجيلها، ويستفيد من تعديلات المسؤول.</li>
-<li><b>التنبؤ</b> — يراجع نمط البيع والطلبات في فترات مشابهة عشان يقدّر الضغط المتوقع.</li>
-<li><b>تكوين الباقات</b> — يجمع المكونات والكميات ويعرض إجمالي الأسعار للمراجعة.</li>
-<li><b>البدائل</b> — يقترح عبوة أو صنف متاح لنفس الاحتياج ويوضح فرق السعر والكمية.</li>
-<li><b>سلوك العملاء</b> — يدرس تكرار الشراء وإشارات الاهتمام المسموح باستخدامها لتوقيت الاقتراح.</li>
-<li><b>الربحية</b> — يقارن العائد بعد المصروفات المتاحة، ويبيّن إن الحساب غير متاح لو التكلفة ناقصة.</li>
-</ol><h3>التسويق</h3><ol class="engines" start="16"><li><b>الحملات</b> — يجمع الهدف والمنتجات والصفحات والمواعيد في حملة واحدة.</li>
-<li><b>كتابة المحتوى</b> — يجهّز صياغة مصرية مناسبة للموقف مع حدود العرض وطريقة الطلب.</li>
-<li><b>تصميم الصور</b> — يضع العبوة المطابقة والسعر المعتمد في التصميم ويحفظ الصورة لإعادة استخدامها.</li>
-<li><b>الميمز</b> — يبتكر ردود مصورة للمنافسة الودية حسب الدور المحدد لكل صفحة.</li>
-<li><b>إدارة الصفحات</b> — يربط كل فرع بصفحته وصلاحياتها وينظّم المنشورات والردود بين الفروع.</li>
-<li><b>النشر</b> — يراجع اعتماد النسخة وصلاحية السعر وعدم سبق الإرسال قبل تنفيذ كل خطوة.</li>
-<li><b>خدمة العملاء</b> — يفهم سياق السؤال ويطلب توضيح لو لزم، ويحوّل المشاكل للمسؤول.</li>
-<li><b>قياس الأداء</b> — يقارن النتائج بأيام مشابهة ويفصل الطلبات المؤكدة عن التقديرات عشان يحسّن الحملة الجاية.</li>
-</ol><h3>إدارة النظام</h3><ol class="engines" start="24"><li><b>التنسيق</b> — ينقل نتيجة كل خطوة للمحرك المناسب، زي تحويل طلب الشات لمسودة حملة.</li>
-<li><b>الموافقات</b> — يسجل مين اعتمد أي نسخة، ويرجع الأجزاء المتأثرة للمراجعة لو اتعدّلت.</li>
-<li><b>حضور المسؤول</b> — يستقبل حالة الحضور أو الغياب ويجمع القرارات المعلّقة من غير تعطيل المعتمد.</li>
-<li><b>التنبيهات</b> — يوصل تغيّر السعر والشكوى والأعطال للمسؤول مع الإجراء المطلوب.</li>
-<li><b>الجدولة</b> — يرتب توقيت كل منشور والردود التابعة له ويطبق آخر موعد مسموح.</li>
-<li><b>الصلاحيات والحماية</b> — يتحقق من الحساب والدور قبل السماح بتنفيذ الإجراء، من الواجهة أو الشات.</li>
-<li><b>النسخ والاستعادة</b> — يحفظ حالة العمل ويفحص النسخة ويساعد المسؤول يستعيدها لو حصل عطل.</li>
-<li><b>التحديثات</b> — يعرض التغيير قبل تنزيل الإصدار الجديد ويجهز الرجوع للإصدار السابق عند الفشل.</li>
-</ol></details>
-<details><summary>من تقارير الكاشير لكتالوج المنتجات</summary>
-<p>المسؤول يرفع تقرير البيع يدويًا أو يحطه في مجلد بيراقبه البرنامج. فيندورا يراجع الفرع والتاريخ والأعمدة، يعزل الصفوف الناقصة ويمنع تكرار الفواتير، ويعيد حساب الفترة لو وصل تصحيح. مش محتاج اتصال مباشر بقاعدة الكاشير.</p>
-<p>من تطبيق المتجر نقرأ اسم المنتج وصورته وحجمه وسعره وتوافره حسب صلاحيات الربط. نطابق الباركود أو المعرّف، ونرجع للمسؤول لو العبوة مش واضحة. سعر الفاتورة التاريخي للتحليل وسعر التطبيق المعتمد للإعلان. «متاح» لوحدها ما تثبتش الكمية على رف كل فرع.</p>
-<p>نراجع حداثة السعر لكل مهمة. لو اتغير بعد النشر، نوقف إعادة الترويج وننبه المسؤول ونجهز تعليق وتصميم مصحّح. تعديل سعر الباقة محتاج قرار صاحب الصلاحية.</p></details>
 
-<details><summary>المحتوى وصفحات الفروع وخدمة العملاء</summary>
-<p>نخلط قوالب جاهزة مع أفكار مولّدة، ونركّب السعر من المصدر المعتمد. نحسّن صورة المنتج ونشيل الخلفية ونحفظها في المكتبة. لو العبوة مش مطابقة، نراجع مصدر مسموح أو نطلب صورة ونستبعد الصنف مؤقتًا لحد التأكد.</p>
-<p>الحملة ممكن تكون لفرع واحد، تحدّي ودي بين فرعين أو تلاتة، أو منشور موحّد للماركت. الأدوار بتتبدّل. مفيش تصويت للجمهور أو إساءة لعميل أو تشكيك في جودة فرع. المسؤول يحدد سقف النشر وفترات الراحة وفيندورا يتعلم جواها، وممكن يوم يعدّي من غير بوست.</p>
-<p>سؤال «الزيت بكام؟» يبدأ بالتأكد من النوع والحجم قبل رد بالسعر الموثوق. الشكوى تبدأ باعتذار ودعوة للخاص، ثم جمع التفاصيل وتنبيه المسؤول من غير وعد بتعويض. التركيز على الصور والنصوص والميمز. إدارة الإعلانات الممولة مؤجلة.</p></details>
-<details><summary>لو الباقة أغلى أو أرخص من مجموع الأصناف؟</summary>
-<p>في مثال الفطار المجموع ١٥٠ جنيه. لو الإدارة اعتمدت خصم ١٠ جنيه يبقى سعر الباقة ١٤٠. ولو فيه خدمة تجهيز فعلية برسوم ١٠ جنيه، نوضح الخدمة ورسومها والإجمالي ١٦٠ قبل الطلب. ما بنوصفش الزيادة على إنها توفير. التوصيل بيتحسب لوحده.</p>
-<p>الإدارة تحدد سريان السعر وطريقة حساب حذف صنف قبل إطلاق أي باقة خاصة. لو سعر مكوّن اتغير، فيندورا ينبه المسؤول ويرجع له قرار تعديل سعر الباقة.</p></details>
-<details><summary>الشات والموافقات والتعلم من قراراتك</summary>
-<p>قول «كبّر السعر في الصورة التانية». صفحة الحملة تتفتح جنب الشات، ويتغيّر حجم الكتابة من غير تغيير قيمة السعر. تراجع الصور والنصوص ومواعيد ردود الفروع وتعتمد مرة واحدة من أي ناحية. لو الأصل اتلغى، الردود التابعة تتوقف للمراجعة.</p>
-<p>النشر المعتمد يستمر وقت غياب المسؤول. لو الاتصال اتقطع، المهلة الافتراضية ١٥ دقيقة من الموعد الأصلي، أو آخر موعد تحدده إنت. بعدها تتعرض إعادة الجدولة أو التقييم أو الإلغاء أو الحفظ كمسودة.</p>
-<p>سبب الرفض اختياري. فيندورا يقارن التعديلات ويتعلم من نتائج الحملات مع مراعاة دقة الربط. «التصميم ده» توجيه مؤقت. التفضيلات المستمرة تقدر تشوفها وتعدّلها وتطلب نسيانها. المحادثات فيها بحث وتثبيت وأرشفة ومرفقات ووضع مؤقت من غير تعلّم.</p>
-<p>نربط الطلب بالحملة لو المصدر معروف ونفصله عن فرع التنفيذ. طلب واحد اتسجل في التطبيق والكاشير يتحسب مرة واحدة. مفيش تخمين للصفحة لو المصدر مجهول.</p></details>
-<details><summary>تشغيل الذكاء محليًا وتحديد التكلفة</summary>
-<p>الأولوية للمعالجة على جهاز المتجر. الوضع الهجين هو الافتراضي، مع وضع محلي بالكامل وخيار خارجي للبيانات المسموحة. مركز الذكاء يحدد لكل مهمة نموذج محلي أو اتصال هجين بمفتاح محفوظ. مثال مطروح للربط المحلي هو <bdi>LM Studio</bdi> عبر <bdi>localhost</bdi> لاكتشاف النماذج وتجربتها. لكل مهمة نموذج أساسي وبدائل مقترحة حسب الجودة والموارد والتكلفة. أداء الصور والعربي على الأجهزة الضعيفة لسه محتاج قياس.</p>
-<p>البيانات العامة زي صور المنتجات المعلنة مسموحة حسب الإعدادات. التقارير التجارية تفضل محلية إلا لو اتصرح بملخصات مجمعة. أرقام العملاء والمفاتيح وملفات التفعيل والنسخ الاحتياطية ممنوع تدخل طلبات الذكاء الخارجي.</p>
-<p>لكل محرك وحملة تكلفة ظاهرة، وحد يومي وشهري مع تنبيه عند ٨٠٪. عند الحد يتوقف المدفوع ويستمر المحلي المتاح. ميزانية صفر تسمح بالمحلي والمجاني المصرّح بيه فقط. نشر البوستات ومزامنة التطبيق محتاجين اتصال حتى لو المحتوى اتجهز محليًا.</p></details>
-<details><summary>التثبيت والحسابات وحماية البيانات</summary>
-<p>أول تشغيل يبدأ باستيراد ملف تفعيل مشفّر وموقّع مربوط ببصمة الجهاز. المالك يختار كلمة المرور ويضبط الفروع والصفحات والمصادر والنسخ، ويمنح الفريق أدوار جاهزة أو مخصصة. الشات ملتزم بنفس الصلاحيات. التجربة الأولى لجهاز واحد، والمزامنة بين الأجهزة مؤجلة.</p>
-<p>الواجهة عربية افتراضيًا وتدعم الإنجليزية والوضع الفاتح والداكن. بعد ١٥ دقيقة خمول تتقفل الواجهة ويستمر شغل الخلفية. المدة قابلة للتعديل. نفس ملف التفعيل ينفع بعد إعادة تثبيت النظام على جهاز مطابق، والتغيير الكبير يحتاج نقل التفعيل. خدمة التفعيل منفصلة عن برنامج المتجر.</p>
-<p>المحادثات العادية محفوظة لحد الحذف، وسجل النشاط سنة والأخطاء ٩٠ يوم افتراضيًا. نحتفظ بإحصاءات مجمعة للتنبؤ ونعامل بيانات العملاء بسياسة منفصلة حسب الحاجة والصلاحيات.</p></details>
-<details><summary>مراقبة الأعطال والنسخ والتحديثات</summary>
-<p>مركز الحالة يعرض كل محرك وآخر فحص وتفاصيل العطل وأزرار إعادة الفحص والتشغيل. وضع الأداء المتوازن افتراضي، ومعاه اقتصادي وعالٍ ومخصص. المهام الثقيلة تتوزع على دفعات عشان الجهاز يفضل مستجيب.</p>
-<p>حفظ مستمر ونسخ يدوي بصيغة البرنامج. افتراضيًا نسخة كل ساعة لآخر يوم، ويومية لآخر ٣٠ يوم، وشهرية لآخر سنة. النسخة اليدوية تفضل لحد حذفها. الحفظ محلي أو على وسيط خارجي أو أكتر من وجهة. السحابي اختياري ومقفول افتراضيًا، والتشفير قبل الرفع ومفتاح الاستعادة مع المالك.</p>
-<p>قبل الإصلاح نحتاج نسخة جديدة سليمة في وجهة واحدة على الأقل، مع تنبيه بأي فشل. بعد انقطاع الكهرباء نراجع المهام لمنع تكرار النشر. لو البيانات تالفة يختار المسؤول نسخة الاستعادة ويتابع الخطوات ونسبة التقدم والوقت التقديري.</p>
-<p>التحديثات المخططة عبر <bdi>GitHub Releases</bdi> بمراجعة التغييرات وموافقة قبل التنزيل ونسخة قبل التثبيت، مع الرجوع للإصدار السابق لو التحديث فشل.</p></details>
-<details><summary>خطة التنفيذ واختبارات القبول</summary>
-<p>التطوير متقسم للبيانات والتحليل، ثم التسويق والمحتوى، ثم التنبؤ والتخصيص ومساعد التسوق. كل محرك له توثيق واختبارات مستقلة واختبارات مع باقي البرنامج.</p>
-<p>شرط نجاح أول مرحلة هو استيراد تقرير وتنظيفه ومطابقة المنتجات وتحليل البيع واكتشاف فرصة واقتراح باقة وتجهيز تصميم ونص ومراجعة الحملة ومحاكاة النشر ثم حفظ النتيجة والتعلم منها.</p>
-<p>أربع تجارب أداء مخططة تبدأ من ٥ آلاف منتج و٥٠ ألف فاتورة وتوصل لاختبار ضغط فيه ٢٥٠ ألف منتج و١٠ ملايين فاتورة. دي أحجام اختبار مستهدفة. لسه مفيش نتائج فعلية أو اختيار نهائي للغة البرمجة وقاعدة البيانات. بعد اختبار المحركات الـ٣١ ندرس إطلاق الترخيص الشهري والسنوي والدائم لكل ماركت.</p></details>
-</div></section></main>
-<footer><div class="wrap row"><a class="brand" dir="ltr" href="#top"><img width="44" height="44" src="vendora.svg" alt="">Vendora</a><a href="#top">العودة للأعلى ↑</a></div></footer>
-</body></html>
+<!-- 2 -->
+<section class="slide" id="s2">
+  <div class="wrap">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="kicker r">٠١ · المشكلة</div>
+    <h2 class="r" style="--d:.05s">كل أسبوع نفس السؤال: نعمل عرض على إيه؟</h2>
+    <p class="r" style="--d:.1s">مسؤول التسويق في سوبر ماركت بيعمل شغل كتير في الأسبوع. بيختار صنف، بيجهّز باقة، بيحدد سعر، بيصوّر، بيكتب، بينشر، وبيرد على الناس. المشكلة إن أول قرار في السلسلة كلها، وهو أهمهم، بيتاخد بالإحساس: الصنف ده بيتباع، والناس بتحبه، والوقت مناسب.</p>
+    <p class="turn r" style="--d:.16s">والإحساس ده مش غلط دايمًا. بس مفيش حاجة بتأكده، ومفيش حاجة بتصلّحه.</p>
+  </div>
+</section>
 
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="wrap">
+    <div class="kicker r">٠٢ · الرحلة</div>
+    <h2 class="r" style="--d:.05s">أربع خطوات… وآخرها سؤال</h2>
+    <div class="flow r" style="--d:.1s">
+      <span class="step"><b>١</b> يختار</span><span class="arrow">←</span>
+      <span class="step"><b>٢</b> يجهّز</span><span class="arrow">←</span>
+      <span class="step"><b>٣</b> ياخد موافقة</span><span class="arrow">←</span>
+      <span class="step"><b>٤</b> ينشر</span><span class="arrow">←</span>
+      <span class="step q">؟</span>
+    </div>
+    <p class="r" style="--d:.16s">خلّينا نمشي مع الحملة زي ما بتحصل فعلاً. بيختار فكرة من خبرته. بيجهّز الباقة والصورة والكلام. بياخد موافقة صاحب الماركت على السعر والخصم. بينشر في الموعد. وبعد كده بيقف.</p>
+    <p class="r" style="--d:.22s">السؤال اللي بيقف عنده هو السؤال الوحيد اللي يهم: <strong>عملت فرق في البيع ولا لأ؟</strong> ومحدش عنده إجابة مؤكدة.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="wrap">
+    <div class="kicker r">٠٣ · الثمن</div>
+    <h2 class="r" style="--d:.05s">الغلط مش إنه بيحصل. الغلط إنه بيتكرر.</h2>
+    <div class="cards">
+      <div class="card r" style="--d:.1s">
+        <h3>باقة تتجهز وفرع ناقصه صنف</h3>
+        <p>العميل بيطلب اللي مش موجود، والفرع بيعتذر، والحملة بتتحسب فاشلة وهي أصلاً ما اشتغلتش.</p>
+      </div>
+      <div class="card r" style="--d:.16s">
+        <h3>عرض ينزل بعد ما الفرصة فاتت</h3>
+        <p>المطر نزل، أو المناسبة خلصت، والبوست لسه بيتظبط. الفكرة كانت صح، والوقت كان غلط.</p>
+      </div>
+      <div class="card r" style="--d:.22s">
+        <h3>فكرة تنجح مرة… وتفضل تتكرر</h3>
+        <p>من غير ما حد يعرف هي نجحت ليه، ولا لو هتنجح تاني في فرع مختلف أو وقت مختلف.</p>
+      </div>
+    </div>
+    <p class="r" style="--d:.28s">الغلطات دي مش غلطات في التنفيذ. دي غلطات في المعرفة. وطول ما مفيش قياس، التصحيح بيبقى بالتجربة والخطأ، وكل أسبوع بيبدأ من الصفر.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+  <div class="wrap">
+    <div class="kicker r">٠٤ · الفجوة</div>
+    <h2 class="r" style="--d:.05s">الفاتورة في مكان، والطلب في مكان تاني، ومفيش رقم بيربط بينهم</h2>
+    <div class="gap r" style="--d:.1s">
+      <div class="side"><h3>تطبيق المتجر</h3><span>العميل بيطلب من هنا</span></div>
+      <div class="side"><h3>المدينة في الفرع</h3><span>الكاشير بيسجل البيع من هنا</span></div>
+    </div>
+    <p class="r" style="--d:.16s">العميل بيطلب من التطبيق. الكاشير بيسجل البيع في المدينة على فاتورة مالهاش أي رقم مشترك مع الطلب. الموظف بيكتب رقم تليفونه على الفاتورة ويرفقها، وبس. مفيش علامة تقول إن البيع ده جاي من الحملة دي.</p>
+    <p class="r" style="--d:.22s">يعني لو المبيعات زادت بعد الحملة، مش هتعرف تقول إنها السبب. ولو ما زادتش، مش هتعرف تقول إنها فشلت. <strong>وأي رقم يطلع من غير الربط ده، هو تخمين شكله حساب.</strong></p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+  <div class="wrap">
+    <div class="kicker r">٠٥ · الفكرة</div>
+    <h2 class="r" style="--d:.05s">دورة واحدة مقفولة: نقرأ، نرشّح، نعتمد وننفّذ، ونقيس</h2>
+    <div class="loop">
+      <div class="node r" style="--d:.1s"><b>١</b><span>نقرأ</span></div>
+      <div class="node r" style="--d:.15s"><b>٢</b><span>نرشّح</span></div>
+      <div class="node r" style="--d:.2s"><b>٣</b><span>نعتمد وننفّذ</span></div>
+      <div class="node r" style="--d:.25s"><b>٤</b><span>نقيس</span></div>
+    </div>
+    <div class="loopback r" style="--d:.3s"><span>↺</span><span>ونرجع نبدأ من نتيجة حقيقية، مش من الإحساس</span></div>
+    <p class="r" style="--d:.34s">فيندورا بيعمل حاجة واحدة: بيقفل الدورة. بيبدأ من بيانات المتجر اللي موجودة أصلاً، ويطلع منها فرصة واحدة، ويجهّز حملة ليها سبب واضح، ويستنى اعتماد، وبعد التنفيذ بيرجع يقيس النتيجة. والنتيجة دي هي بداية الدورة اللي بعدها.</p>
+    <p class="r" style="--d:.4s">مش نظام بياخد القرار مكانك. نظام بيوريك السبب، ويسيب القرار لصاحبه.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7">
+  <div class="wrap">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="kicker r">٠٦ · أول خطوة</div>
+    <h2 class="r" style="--d:.05s">بنقرأ تقرير المدينة اللي المحل بيطلعه أصلاً</h2>
+    <p class="r" style="--d:.1s">أول حاجة بنعملها إننا نستورد تقرير المبيعات اليومي زي ما هو، أو نحطه في مجلد البرنامج بيراقبه. مفيش كتابة في الكاشير، ومفيش تغيير في طريقة شغل المحل، ومفيش ربط حي مطلوب عشان نبدأ.</p>
+    <p class="turn r" style="--d:.16s">البرنامج بيراجع الفرع والفترة والأعمدة، بيعزل الصفوف الناقصة، وبيمنع إن نفس الملف يتقرأ مرتين. وأي حاجة مش واضحة بتتوقف وتتسأل، مش بتتخمّن.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8">
+  <div class="wrap">
+    <div class="kicker r">٠٧ · تاني خطوة</div>
+    <h2 class="r" style="--d:.05s">تلات أرقام بس، عشان نبدأ من حاجة حقيقية</h2>
+    <div class="cards">
+      <div class="card r" style="--d:.1s"><h3>أعلى الأصناف مبيعاً</h3><p>إيه اللي الناس بتشتريه فعلاً، مش إيه اللي إحنا فاكرينه.</p></div>
+      <div class="card r" style="--d:.15s"><h3>الأصناف اللي مش بتتحرك</h3><p>إيه اللي واقف على الرف ومحتاج فرصة، أو محتاج مراجعة.</p></div>
+      <div class="card r" style="--d:.2s"><h3>أوقات الضغط في اليوم</h3><p>إمتى الفرع يقدر يجهّز، وإمتى الحملة هتزنق الموظفين.</p></div>
+    </div>
+    <p class="r" style="--d:.26s">من التقرير كله بنطلع تلات أرقام. مش ٣١ مؤشر، تلاتة. ومع كل فرصة بيطلع السبب: ليه الصنف ده، ليه دلوقتي، وليه الفرع ده. ولو في بيانات ناقصة، بتتكتب ناقصة، مش بتتكمل بالتخمين.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9">
+  <div class="wrap">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="kicker r">٠٨ · تالت خطوة</div>
+    <h2 class="r" style="--d:.05s">البرنامج بيجهّز مسودة. القرار لسه بإيد الناس.</h2>
+    <p class="r" style="--d:.1s">المسودة فيها الباقة، والسعر المقترح، والصورة والنص، وموعد النشر. صاحب الماركت هو اللي بيحدد السعر والخصم، ومسؤول التسويق هو اللي بيراجع ويعتمد النسخة الأخيرة. الاعتماد بيخص النسخة اللي اتشافت، مش أي نسخة تانية.</p>
+    <p class="turn r" style="--d:.16s">ولو المسؤول عدّل حاجة، الاعتماد بيرجع تاني. ولو رفض، القرار بيتحفظ بسببه، والمرة الجاية بتبدأ من السبب ده مش من الصفر.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10">
+  <div class="wrap">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="kicker r">٠٩ · رابع خطوة</div>
+    <h2 class="r" style="--d:.05s">التنفيذ في الموعد، حتى لو المسؤول مش موجود</h2>
+    <p class="r" style="--d:.1s">بعد الاعتماد، الحملة بتنفذ في مواعيدها، حتى لو المسؤول خرج أو كان مشغول. ولو حاجة اتغيرت قبل النشر، سعر أو توافر صنف، الجزء المتأثر بيتوقف ويرجع للمراجعة، مش بيتنفذ بنسخة قديمة.</p>
+    <p class="turn r" style="--d:.16s">ولو النشر فشل أو نتيجته مش معروفة، البرنامج بيتحقق الأول قبل ما يعيد المحاولة، عشان ما ينشرش حاجة مرتين.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11">
+  <div class="wrap">
+    <div class="kicker r">١٠ · آخر خطوة</div>
+    <h2 class="r" style="--d:.05s">نقارن أسبوع بأسبوع، ونقول الحقيقة زي ما هي</h2>
+    <div class="bars r" style="--d:.1s">
+      <div class="bar base"><span>الأسبوع اللي قبله</span><span class="track"><i style="width:62%"></i></span></div>
+      <div class="bar"><span>الأسبوع اللي بعده</span><span class="track"><i style="width:88%"></i></span></div>
+    </div>
+    <p class="r" style="--d:.16s">بعد الحملة، بنقارن مبيعات الأسبوع اللي بعدها بالأسبوع اللي قبلها، وبنفصل أثر الحملة عن حركة اليوم العادي، عشان الجمعة أصلاً يوم زحمة. وبنحسب الطلب الواحد مرة واحدة، سواء اتسجل في التطبيق أو في الكاشير.</p>
+    <p class="r" style="--d:.22s">ولو البيانات مش كفاية عشان نحكم، البرنامج بيقول إنها مش واضحة. مش بيطلع رقم يبان حلو وهو مش حقيقي. <strong>الفرق اللي مش مقاس، أحسن من فرق متخيل.</strong></p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12">
+  <div class="wrap">
+    <div class="kicker r">١١ · الأدوار</div>
+    <h2 class="r" style="--d:.05s">محدش بياخد صلاحية حد</h2>
+    <div class="roles">
+      <div class="role r" style="--d:.1s"><b>صاحب الماركت</b><span>السعر والخصم والعرض النهائي</span></div>
+      <div class="role r" style="--d:.15s"><b>مسؤول التسويق</b><span>الاعتماد والتوقيت والنسخة اللي تتنشر</span></div>
+      <div class="role r" style="--d:.2s"><b>مدير الفرع</b><span>التوافر والقدرة على التجهيز في الوقت</span></div>
+      <div class="role r" style="--d:.25s"><b>الكاشير</b><span>البيع زي ما هو، من غير أي خطوة زيادة</span></div>
+    </div>
+    <p class="r" style="--d:.3s">البرنامج بيقترح، وبيوضح سببه، وبيقف عند حدود صلاحيات كل واحد. السعر مش هيتغير من نفسه، والحملة مش هتتنشر من غير اعتماد، والكاشير مش هيبقى مضطر يكتب أي حاجة زيادة.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13">
+  <div class="wrap">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="kicker r">١٢ · الحدود</div>
+    <h2 class="r" style="--d:.05s">والحاجات اللي فيندورا مش بيعملها</h2>
+    <ul class="limits">
+      <li class="r" style="--d:.1s">مش بيكتب في قاعدة الكاشير، ولا بيغيّر أي فاتورة.</li>
+      <li class="r" style="--d:.14s">مش بيدفع إعلانات ممولة، ولا بيصرف من ميزانية.</li>
+      <li class="r" style="--d:.18s">مش بيحدد خصم أو سعر من نفسه.</li>
+      <li class="r" style="--d:.22s">مش بينشر حاجة من غير اعتماد.</li>
+      <li class="r" style="--d:.26s">مش بيحسب ربح من غير تكلفة، وبيقول «غير متاح» بدل ما يخمّن.</li>
+    </ul>
+    <p class="turn r" style="--d:.32s">الحدود دي مش نقص في الفكرة. دي اللي بتخلي الأرقام اللي بيطلعها تتوثق بيها.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14">
+  <div class="wrap">
+    <div class="kicker r">١٣ · قبل النظام الكامل</div>
+    <h2 class="r" style="--d:.05s">قبل ما نبني النظام كله، نجرب حاجة صغيرة</h2>
+    <div class="pilot">
+      <div class="r" style="--d:.1s"><b>الأول</b><span>محل واحد<br>وتقريره اليومي</span></div>
+      <div class="r" style="--d:.15s"><b>التاني</b><span>تلات أرقام<br>من التقرير</span></div>
+      <div class="r" style="--d:.2s"><b>التالت</b><span>حملة واحدة<br>بس</span></div>
+      <div class="r" style="--d:.25s"><b>الرابع</b><span>أسبوع بعده<br>نقارن بيه</span></div>
+    </div>
+    <p class="r" style="--d:.3s">التجربة بتتعمل في المحل اللي أنت شغال فيه. بناخد تقرير المدينة اليومي، ونطلع منه تلات أرقام، وننفذ حملة واحدة، ونقارن مبيعات الأسبوع اللي بعدها بالأسبوع اللي قبلها. وبنكتب النتيجة زي ما هي، حتى لو مش واضحة.</p>
+    <p class="r" style="--d:.36s">لو الفرق ظهر في الفواتير نفسها، يبقى الفكرة بتشتغل، ونكبر على أساسها. ولو ما ظهرش، يبقى عرفنا حاجة أهم: البيانات الحالية مش كفاية للحكم، ونصلّح ده قبل أي حاجة كبيرة.</p>
+    <p class="quote r" style="--d:.42s">التجربة دي أرخص بكتير من إننا نبني نظام كامل، ونسأل بعدها: ترى نفعت؟</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15">
+  <div class="wrap">
+    <div class="kicker r">آخر حاجة · التفاصيل التقنية</div>
+    <h2 class="r" style="--d:.05s">لو حبيت تعرف بيتبني إزاي</h2>
+    <div class="tech r" style="--d:.1s">
+      <div><b>الشكل</b><span>برنامج واحد على ويندوز، بواجهة واحدة بتعرض حالة كل وظيفة.</span></div>
+      <div><b>الجوه</b><span>٣١ محرك، كل واحد مسؤول عن مهمة، وبيسلّم نتيجته للي بعده.</span></div>
+      <div><b>البيانات</b><span>تقارير المدينة من ملفات، وبيانات محلية على جهاز المتجر.</span></div>
+      <div><b>الربط</b><span>ربط اختياري برقم فاتورة المدينة، ومفيش كتابة في قاعدة الكاشير.</span></div>
+      <div><b>الذكاء</b><span>محلي أو هجين حسب إعدادات المتجر والبيانات المسموح بها.</span></div>
+    </div>
+    <p class="r" style="--d:.16s">التفاصيل كلها في وثيقة المتطلبات. سبناها في الآخر عشان الفكرة تتشرح قبل الأدوات.</p>
+    <div class="foot r" style="--d:.22s">فيندورا · فكرة مشروع · ديسمبر ٢٠٢٦</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar');
+  var rail = document.getElementById('rail');
+  var corner = document.getElementById('cornerMark');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // rail
+  slides.forEach(function(s, i){
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', 'الشاشة ' + (i+1));
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      s.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+      history.replaceState(null, '', '#' + s.id);
+    });
+    rail.appendChild(a);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  // reveal
+  var revealItems = Array.prototype.slice.call(document.querySelectorAll('.r'));
+  function reveal(){
+    var limit = window.innerHeight * 0.9;
+    for (var i = 0; i < revealItems.length; i++){
+      var el = revealItems[i];
+      if (el.classList.contains('in')) continue;
+      if (el.getBoundingClientRect().top < limit) el.classList.add('in');
+    }
+  }
+
+  // active slide + progress
+  var ticking = false;
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    var mid = window.scrollY + window.innerHeight * 0.42;
+    var cur = 0;
+    slides.forEach(function(s, i){ if (s.offsetTop <= mid) cur = i; });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); });
+    reveal();
+    corner.classList.toggle('hide', window.scrollY < window.innerHeight * 0.55);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll);
+
+  if (reduced) revealItems.forEach(function(el){ el.classList.add('in'); });
+
+  // deep link for stills: ?s=7
+  var m = /[?&]s=(\d+)/.exec(location.search);
+  if (m) {
+    var n = Math.min(slides.length, Math.max(1, parseInt(m[1], 10))) - 1;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, slides[n].offsetTop);
+    revealItems.forEach(function(el){ el.classList.add('in'); });
+  }
+  onScroll();
+
+  // fonts change layout heights: re-align the anchor once they are ready
+  function realign(){
+    var hash = location.hash;
+    if (!hash) return;
+    var t = document.getElementById(hash.slice(1));
+    if (t) {
+      var prev = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      t.scrollIntoView({block: 'start'});
+      document.documentElement.style.scrollBehavior = prev;
+    }
+    onScroll();
+  }
+  window.addEventListener('load', function(){ setTimeout(realign, 60); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(realign); }
+})();
+</script>
+</body>
+</html>
